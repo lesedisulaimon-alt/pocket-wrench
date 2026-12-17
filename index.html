@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Pocket Wrench</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px 20px;background:#172438}
+.logo{font-size:25px;font-weight:bold;color:#ff9d35}
+.logo span{color:white}
+main{padding:22px;max-width:650px;margin:auto}
+.hero{background:#20334d;padding:25px;border-radius:18px}
+.hero h1{font-size:30px}
+.hero p{color:#cbd5e1;line-height:1.6}
+h2{margin-top:28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{background:#1c2b40;padding:20px;border-radius:15px;cursor:pointer;border:1px solid #30445e}
+.card b{display:block;margin-top:12px}
+.card p{color:#b8c5d5;font-size:13px}
+button{background:#ff9d35;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+input{width:100%;padding:14px;border-radius:9px;border:0;margin:12px 0}
+#result{background:#1c2b40;padding:15px;border-radius:12px;margin-top:15px;line-height:1.6}
+footer{text-align:center;padding:30px;color:#9caec3}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🔧 Pocket <span>Wrench</span></div>
+</header>
+<main>
+<section class="hero">
+<h1>Your personal car assistant.</h1>
+<p>Understand car problems, learn maintenance and keep your vehicle running smoothly.</p>
+<button onclick="document.getElementById('question').focus()">Get started</button>
+</section>
+
+<h2>What do you need help with?</h2>
+<div class="grid">
+<div class="card" onclick="ask('My car will not start')">
+<span>🚗</span><b>Car Problems</b>
+<p>Find common causes of faults.</p></div>
+<div class="card" onclick="ask('Explain dashboard warning lights')">
+<span>⚠️</span><b>Warning Lights</b>
+<p>Understand dashboard symbols.</p></div>
+<div class="card" onclick="ask('Give me a car maintenance checklist')">
+<span>🛠️</span><b>Maintenance</b>
+<p>Keep your car healthy.</p></div>
+<div class="card" onclick="ask('What should I do during a roadside emergency?')">
+<span>🆘</span><b>Emergency Help</b>
+<p>Get basic safety guidance.</p></div>
+</div>
+
+<h2>Ask Pocket Wrench</h2>
+<input id="question" placeholder="Describe your car problem...">
+<button onclick="diagnose()">Get advice</button>
+<div id="result">Your car assistant is ready. Describe a problem to get basic guidance.</div>
+</main>
+<footer>© 2026 Pocket Wrench. Drive smarter.</footer>
+<script>
+function ask(q){
+document.getElementById('question').value=q;
+diagnose();
+}
+function diagnose(){
+let q=document.getElementById('question').value.toLowerCase();
+let answer="Please provide your car make, model, year and more details. This first version provides basic guidance, not a professional diagnosis.";
+if(q.includes("start")){
+answer="If your car will not start, check whether the dashboard lights turn on. A weak battery, loose battery connection or starter problem could be responsible. Avoid repeated starting attempts. If unsure, contact a mechanic.";
+}else if(q.includes("warning")||q.includes("light")){
+answer="A flashing check-engine light or red oil-pressure or temperature warning can indicate a serious issue. Pull over safely and switch off the engine where appropriate. Check your owner's manual and seek professional help.";
+}else if(q.includes("maintenance")){
+answer="Check your engine oil, coolant, tyre pressure, brakes and lights regularly. Follow your vehicle manufacturer's service schedule.";
+}else if(q.includes("emergency")||q.includes("roadside")){
+answer="Move to a safe location if possible, switch on hazard lights and stay away from traffic. Contact roadside assistance. Never work underneath a vehicle supported only by a jack.";
+}
+document.getElementById('result').innerText=answer;
+}
+</script>
+</body>
+</html>
